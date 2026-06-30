@@ -190,7 +190,7 @@ Para el *BackTesting* calculo el número de días que exceden tanto el VaR como 
 ```
 días_exceden_VaR = peores_escenarios.count()
 días_exceden_EaR = mejores_escenarios.count()
-días_predicción_modelo = 365*años*(1-nivel_confianza)
+días_predicción_modelo = len(pnl_historico_cartera)*(1-nivel_confianza)
 ```
 
 
@@ -214,11 +214,12 @@ Por otro lado, el coeficiente de asimetría negativo pero cercano a cero confirm
 
 
 Para comprobar que el modelo predice correctamente los márgenes de pérdidas y
-ganancias, he realizado una prueba de *Backtesting*. El estudio abarca un total de 5.475 días. Un nivel de confianza del 99% implica que el 1% de las ocasiones se excederá el umbral del VaR, y otro 1% el del EaR. Eso corresponde a tener excedencias
-entre 54 y 55 días a lo largo de los 15 años para cada métrica. No obstante, se comprueba que son 39 los días que se excede el VaR y también 39 los que exceden el EaR. El modelo es excesivamente prudente a la hora de estimar pérdidas y ganancias. Podría resultar beneficioso si la diferencia no fuera tan significativa, ya que admitiría cierto margen sin comprometer las
-reservas del inversor. 
+ganancias, he realizado una prueba de *Backtesting*. El estudio abarca un total de 3.833 días laborables. Un nivel de confianza del 99% implica que el 1% de las ocasiones se excederá el umbral del VaR, y otro 1% el del EaR. Eso corresponde a tener excedencias
+entre 38 y 39 días a lo largo de los 15 años para cada métrica. Se comprueba que son 39 los días que se excede el VaR y también 39 los que exceden el EaR. El modelo ha sido capaz de estimar precisamente los escenarios de interés, siendo de gran utilidad para estimar el riesgo de la cartera ante eventos extremos.
 
-No obstante, una diferencia de entre 16 y 15 días evidencia una revisión del modelo. Algunas propuestas serían acortar el horizonte temporal de la serie, modificar el nivel de confianza (por ejemplo 95%) o calcular el VaR Histórico con pesos discriminantes, dando más relevancia a eventos recientes. 
+
+
+En caso de error en los días estimados, el modelo no sería válido y debería modificarse. Algunas propuestas serían acortar el horizonte temporal de la serie, modificar el nivel de confianza (por ejemplo 95%) o calcular el VaR Histórico con pesos discriminantes, dando más relevancia a eventos recientes, u otros modelos de VaR, como el VaR Monte Carlo o el VaR Paramétrico.
 
 
 
