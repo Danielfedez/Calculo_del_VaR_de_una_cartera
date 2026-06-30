@@ -13,7 +13,7 @@ Sin embargo, el VaR presenta limitaciones importantes que deben ser consideradas
 
 En este proyecto calcularé el VaR por cuatro metodologías distintas, cada una con sus fortalezas y limitaciones.
 
-- [VaR Histórico sin ponderar](VaR_sh.md)
+- [VaR Histórico sin ponderar](VaR_Histórico.md)
 - VaR Histórico ponderado (CVaR)
 - VaR Monte Carlo
 - Var Paramétrico

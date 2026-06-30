@@ -8,7 +8,7 @@ En esta sección calcularé el VaR Histórico, así como otras métricas, de una
 ## CÓDIGO
 
 
-Para acceder al documento con el código, clica [aquí](VaR_sh.ipynb)
+Para acceder al documento con el código, clica [aquí](Calculo_VaR_Histórico.ipynb)
 
 ```
 import datetime as dt
@@ -198,7 +198,7 @@ días_predicción_modelo = 365*años*(1-nivel_confianza)
 
 En esta simulación los valores de las métricas de riesgo han sido los siguientes:
 
-![VaR_1.png](imagenes/VaR_1.png)
+![VaR_1.png](Imágenes/VaR_Histórico.png)
 
 A partir del valor del VaR, y teniendo en cuenta el horizonte temporal escogido, se deduce que habrá pérdidas de, como mínimo,
 40.521,29€ el 1% de las ocasiones, así que el inversor debe tener suficiente capital para hacer frente a escenarios extremos. El promedio de las pérdidas que superan este umbral (CVaR) asciende a 59.231,19€, con una pérdida máxima de 149.311,66€ (14,93% del valor de la cartera). Contrariamente, las ganancias superarán como mínimo 40.500,19€ el 1% de las
